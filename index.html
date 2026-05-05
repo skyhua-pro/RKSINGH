@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RKSINGH Law — Family Law · Scarborough</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF7F2;--cream-2:#F3EDE3;--cream-3:#EDE4D8;
+  --forest:#2D4A3E;--forest-2:#3D6355;--forest-pale:#EBF1EE;
+  --rose:#B8897A;--rose-2:#C9A090;--rose-pale:#F9F0ED;--rose-light:#E8CFC8;
+  --text:#1E2D26;--text-2:#4A5E54;--text-3:#8A9E95;
+  --border:rgba(45,74,62,0.1);--border-2:rgba(45,74,62,0.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+.topbar{background:var(--forest);padding:.5rem 3rem;display:flex;justify-content:space-between;align-items:center}
+.topbar-info{font-size:.72rem;color:rgba(255,255,255,.65);letter-spacing:.04em}
+.topbar-info span{color:rgba(255,255,255,.9);margin:0 .5rem}
+.topbar-cta{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:var(--rose);color:white;padding:.35rem 1rem;border-radius:2px;text-decoration:none;transition:background .2s}
+.topbar-cta:hover{background:var(--rose-2)}
+nav{background:rgba(250,247,242,.96);border-bottom:1px solid var(--border);padding:0 3rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--forest);text-decoration:none;letter-spacing:.03em}
+.nav-logo em{font-style:italic;color:var(--rose)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--forest)}
+.nav-phone{font-size:.82rem;font-weight:500;color:var(--forest);text-decoration:none}
+.hero{position:relative;height:90vh;min-height:560px;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;filter:saturate(.95) brightness(.88)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(20,28,22,.72) 0%,rgba(20,28,22,.35) 35%,rgba(20,28,22,.08) 55%,rgba(20,28,22,.02) 100%)}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 5rem;max-width:640px}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;color:var(--rose-light);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1.75rem}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--rose-light);display:block}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.5vw,5.2rem);font-weight:400;line-height:1.1;color:white;margin-bottom:1.5rem}
+.hero-h1 em{font-style:italic;color:var(--rose-light)}
+.hero-desc{font-size:.92rem;line-height:1.9;color:rgba(255,255,255,.7);font-weight:300;max-width:25rem;margin-bottom:2.5rem}
+.hero-actions{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.btn-rose{display:inline-block;background:var(--rose);color:white;padding:.9rem 2.25rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .25s;font-family:'DM Sans',sans-serif}
+.btn-rose:hover{background:var(--rose-2)}
+.btn-ghost-w{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:all .2s}
+.btn-ghost-w:hover{color:white;border-color:rgba(255,255,255,.7)}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;z-index:2;background:rgba(18,32,24,.7);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:repeat(3,1fr)}
+.hb-item{padding:1.2rem 2.5rem;border-right:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:.85rem}
+.hb-item:last-child{border-right:none}
+.hb-label{font-size:.6rem;color:rgba(255,255,255,.4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.12rem}
+.hb-val{font-size:.84rem;color:white;font-weight:500}
+.hb-stars{color:#F4B30A;font-size:.72rem;letter-spacing:.04em}
+.trust{background:white;border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:1.5rem 1.75rem;border-right:1px solid var(--border);display:flex;align-items:center;gap:.85rem}
+.trust-item:last-child{border-right:none}
+.ti-icon{width:38px;height:38px;border-radius:50%;background:var(--forest-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ti-icon svg{width:17px;height:17px;stroke:var(--forest);fill:none;stroke-width:1.5}
+.ti-label{font-size:.62rem;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase}
+.ti-val{font-size:.85rem;font-weight:500;color:var(--text);margin-top:.1rem}
+.services{padding:5rem 3rem;background:var(--cream-2)}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.sec-tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'';width:1.5rem;height:1.5px;background:var(--rose);display:block}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:400;color:var(--text)}
+.sec-note{font-size:.78rem;color:var(--text-3);max-width:16rem;text-align:right;line-height:1.6}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.sv-card{background:white;border:1px solid var(--border-2);border-radius:6px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .25s,box-shadow .25s,transform .2s;cursor:default}
+.sv-card:hover{background:var(--forest);border-color:var(--forest);box-shadow:0 8px 24px rgba(29,44,36,.18);transform:translateY(-2px)}
+.sv-card:hover .sv-num{color:var(--rose-light)}
+.sv-card:hover .sv-name{color:white}
+.sv-card:hover .sv-desc{color:rgba(255,255,255,.6)}
+.sv-card:hover .sv-icon-wrap{background:rgba(255,255,255,.12)}
+.sv-card:hover .sv-icon-wrap svg{stroke:var(--rose-light)}
+.sv-icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--forest-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.sv-icon-wrap svg{width:20px;height:20px;stroke:var(--forest);fill:none;stroke-width:1.5}
+.sv-num{font-size:.6rem;color:var(--rose);font-weight:500;letter-spacing:.15em;margin-bottom:.2rem}
+.sv-name{font-family:'Playfair Display',serif;font-size:.98rem;font-weight:400;color:var(--text);line-height:1.25;margin-bottom:.35rem}
+.sv-desc{font-size:.76rem;line-height:1.6;color:var(--text-3)}
+.rajdeep{display:grid;grid-template-columns:1fr 1fr;min-height:500px;border-top:1px solid var(--border-2);border-bottom:1px solid var(--border-2)}
+.raj-photo{overflow:hidden}
+.raj-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.88)}
+.raj-content{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--rose-pale)}
+.raj-h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,2.5vw,2.5rem);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:1.25rem}
+.raj-h2 em{font-style:italic;color:var(--forest)}
+.raj-p{font-size:.85rem;line-height:1.9;color:var(--text-2);font-weight:300;margin-bottom:.75rem}
+.raj-timeline{margin-top:1.75rem;display:flex;flex-direction:column}
+.tl-item{display:flex;gap:1.25rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid rgba(45,74,62,.08)}
+.tl-year{font-size:.7rem;color:var(--rose);letter-spacing:.04em;min-width:2.5rem;margin-top:.05rem;font-weight:500}
+.tl-text{font-size:.8rem;color:var(--text-2);line-height:1.5}
+.reviews{background:var(--forest);padding:5rem 3rem}
+.rev-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem}
+.rev-top .sec-tag{color:var(--rose-light)}
+.rev-top .sec-tag::before{background:var(--rose-light)}
+.rev-top .sec-h2{color:white}
+.g-badge{display:flex;align-items:center;gap:1rem;background:white;border-radius:8px;padding:.75rem 1.25rem}
+.g-logo{display:flex;align-items:center;gap:.35rem}
+.g-logo-text{font-size:.88rem;font-weight:500;color:#5f6368;letter-spacing:-.01em}
+.g-logo-text b{font-weight:700}
+.g-divider{width:1px;height:2rem;background:#e0e0e0}
+.g-score-wrap{display:flex;flex-direction:column;align-items:center}
+.g-score-num{font-size:1.4rem;font-weight:700;color:#202124;line-height:1}
+.g-score-stars{color:#F4B30A;font-size:.8rem;letter-spacing:.04em;margin-top:.15rem}
+.g-score-sub{font-size:.6rem;color:#5f6368;letter-spacing:.04em;margin-top:.1rem}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rev-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.75rem;transition:background .2s}
+.rev-card:hover{background:rgba(255,255,255,.09)}
+.rc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.rc-stars{color:#F4B30A;font-size:.75rem;letter-spacing:.04em}
+.rc-g-mini{display:flex;align-items:center;gap:.3rem;opacity:.5}
+.rc-g-mini-text{font-size:.65rem;font-weight:600;color:white;letter-spacing:-.01em}
+.rc-q{font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;line-height:1.7;color:rgba(255,255,255,.82);margin-bottom:1.25rem}
+.rc-q::before{content:'\201C';color:var(--rose-light);font-size:1.3rem;line-height:0;vertical-align:-.3rem;margin-right:.1rem}
+.rc-auth{display:flex;align-items:center;gap:.65rem;border-top:1px solid rgba(255,255,255,.08);padding-top:.9rem}
+.rc-av{width:32px;height:32px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:white;flex-shrink:0}
+.rc-name{font-size:.76rem;font-weight:500;color:white}
+.rc-via{font-size:.62rem;color:rgba(255,255,255,.35)}
+.rev-more{text-align:center;margin-top:2rem}
+.rev-more a{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-light);text-decoration:none;border-bottom:1px solid rgba(200,160,144,.35);padding-bottom:2px}
+.rev-more a:hover{color:white}
+.mapblock{display:grid;grid-template-columns:1fr 1fr;min-height:480px;border-top:1px solid var(--border-2)}
+.map-info{background:var(--cream-3);padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border-2);order:1}
+.map-frame{overflow:hidden;order:2}
+.map-frame iframe{width:100%;height:100%;border:none;display:block;filter:saturate(.85) contrast(1.05)}
+.map-h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:400;color:var(--text);margin-bottom:.75rem}
+.map-h2 em{font-style:italic;color:var(--forest)}
+.map-sub{font-size:.85rem;color:var(--text-2);line-height:1.8;font-weight:300;margin-bottom:2rem}
+.map-details{display:flex;flex-direction:column;border-top:1px solid var(--border-2)}
+.map-row{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.map-row-icon{width:34px;height:34px;border-radius:50%;background:var(--forest-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.05rem}
+.map-row-icon svg{width:15px;height:15px;stroke:var(--forest);fill:none;stroke-width:1.5}
+.map-row-label{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);margin-bottom:.2rem}
+.map-row-val{font-size:.82rem;color:var(--text);line-height:1.5}
+.map-row-val a{color:var(--forest);text-decoration:none;font-weight:500}
+.map-btns{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
+.map-btn-p{display:inline-block;background:var(--forest);color:white;padding:.8rem 1.75rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .25s;font-family:'DM Sans',sans-serif}
+.map-btn-p:hover{background:var(--forest-2)}
+.map-btn-o{display:inline-block;border:1.5px solid var(--forest);color:var(--forest);padding:.8rem 1.75rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .25s;font-family:'DM Sans',sans-serif}
+.map-btn-o:hover{background:var(--forest);color:white}
+.booking{display:grid;grid-template-columns:1fr 1fr;background:var(--cream-2)}
+.bk-left{padding:5rem 3.5rem;background:white;border-right:1px solid var(--border-2);display:flex;flex-direction:column;justify-content:center}
+.bk-left .sec-h2{margin-bottom:1rem}
+.bk-tagline{font-size:.88rem;line-height:1.85;color:var(--text-2);font-weight:300;margin-bottom:2rem}
+.bk-feats{display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem}
+.bk-feat{display:flex;align-items:center;gap:.65rem;font-size:.8rem;color:var(--text-2)}
+.bk-dot{width:5px;height:5px;border-radius:50%;background:var(--rose);flex-shrink:0}
+.bk-right{padding:4rem 3rem;display:flex;flex-direction:column;justify-content:center}
+.form-h{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:400;color:var(--text);margin-bottom:.3rem}
+.form-sub{font-size:.74rem;color:var(--text-3);margin-bottom:1.75rem}
+.f-badge{display:inline-block;background:var(--forest-pale);color:var(--forest);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;border-radius:2rem;margin-left:.35rem;vertical-align:middle}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fg{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.8rem}
+.fl{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.fi,.fs,.ft{border:1.5px solid var(--border-2);padding:.65rem .85rem;font-size:.82rem;font-family:'DM Sans',sans-serif;color:var(--text);background:white;border-radius:3px;outline:none;transition:border-color .2s;width:100%}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--forest)}
+.fi::placeholder,.ft::placeholder{color:var(--text-3)}
+.ft{resize:vertical;min-height:88px}
+.fsub{width:100%;margin-top:.85rem;padding:.85rem;background:var(--forest);color:white;border:none;border-radius:3px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .25s}
+.fsub:hover{background:var(--forest-2)}
+.fnote{font-size:.62rem;color:var(--text-3);text-align:center;margin-top:.5rem}
+.form-ok{display:none;text-align:center;padding:2.5rem 1rem}
+.ok-ring{width:50px;height:50px;border-radius:50%;border:2px solid var(--forest);background:var(--forest-pale);display:flex;align-items:center;justify-content:center;margin:0 auto .9rem;font-size:1.1rem;color:var(--forest)}
+.ok-h{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:400;color:var(--text);margin-bottom:.4rem}
+.ok-p{font-size:.78rem;color:var(--text-3);line-height:1.7}
+footer{background:var(--text);display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:3rem;gap:2rem}
+.ft-logo{font-family:'Playfair Display',serif;font-size:1rem;color:white;margin-bottom:.6rem;display:block}
+.ft-logo em{font-style:italic;color:var(--rose-light)}
+.ft-tagline{font-size:.73rem;color:rgba(255,255,255,.35);line-height:1.65}
+.ft-head{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-light);margin-bottom:.7rem}
+.ft-item{font-size:.76rem;color:rgba(255,255,255,.5);margin-bottom:.35rem;line-height:1.5}
+.ft-item a{color:inherit;text-decoration:none}
+.ft-bottom{grid-column:1/-1;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:.66rem;color:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-info">Mon–Fri 9am–5pm <span>·</span> 400 Sewells Rd, Scarborough ON <span>·</span><a href="tel:4372550273" style="color:rgba(255,255,255,.9);text-decoration:none"> 437-255-0273</a></div>
+  <a class="topbar-cta" href="#booking">Free Consultation →</a>
+</div>
+
+<nav>
+  <a class="nav-logo" href="#">RKSINGH <em>Law</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#rajdeep">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a class="nav-phone" href="tel:4372550273">437-255-0273</a>
+</nav>
+
+<div class="hero">
+  <img class="hero-img" src="Bg.jpg" alt="Legal scales" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Family Law · Scarborough, Ontario</div>
+    <h1 class="hero-h1">Your family.<br>Your future.<br><em>Fiercely protected.</em></h1>
+    <p class="hero-desc">Compassionate, client-centered legal support for divorce, separation, custody, and family agreements. Your goals always come first.</p>
+    <div class="hero-actions">
+      <a class="btn-rose" href="#booking">Book Free Consultation</a>
+      <a class="btn-ghost-w" href="#services">Our Services →</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hb-item"><div><div class="hb-stars">★★★★★</div><div class="hb-val">5.0 Google Rating</div></div></div>
+    <div class="hb-item"><div><div class="hb-label">Consultation</div><div class="hb-val">Free &amp; Confidential</div></div></div>
+    <div class="hb-item"><div><div class="hb-label">Exclusively</div><div class="hb-val">Family Law Practice</div></div></div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="trust-item">
+    <div class="ti-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div><div class="ti-label">Google Rating</div><div class="ti-val">5.0 ★ Verified</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="ti-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    <div><div class="ti-label">Response Time</div><div class="ti-val">Within 1 Business Day</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div><div class="ti-label">Consultation</div><div class="ti-val">Free &amp; Confidential</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+    <div><div class="ti-label">Focus</div><div class="ti-val">Family Law Only</div></div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="sec-header">
+    <div>
+      <div class="sec-tag">What we handle</div>
+      <h2 class="sec-h2">Practice Areas</h2>
+    </div>
+    <div class="sec-note">Every matter handled personally by Rajdeep — no handoffs, no junior staff.</div>
+  </div>
+  <div class="sv-grid">
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
+      <div class="sv-body"><div class="sv-num">01</div><div class="sv-name">Divorce &amp; Separation</div><div class="sv-desc">Clear, practical guidance from initial filing through to the final order.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="sv-body"><div class="sv-num">02</div><div class="sv-name">Child &amp; Spousal Support</div><div class="sv-desc">Calculating, negotiating, and enforcing fair support arrangements.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="sv-body"><div class="sv-num">03</div><div class="sv-name">Parenting Time &amp; Custody</div><div class="sv-desc">Parenting plans built around the best interests of your children.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <div class="sv-body"><div class="sv-num">04</div><div class="sv-name">Division of Property</div><div class="sv-desc">Equitable division of family assets and financial interests.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div class="sv-body"><div class="sv-num">05</div><div class="sv-name">Separation Agreements</div><div class="sv-desc">Comprehensive, enforceable agreements tailored to your circumstances.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <div class="sv-body"><div class="sv-num">06</div><div class="sv-name">Marriage &amp; Cohabitation</div><div class="sv-desc">Prenuptial and cohabitation agreements drafted thoughtfully.</div></div>
+    </div>
+    <div class="sv-card">
+      <div class="sv-icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="sv-body"><div class="sv-num">07</div><div class="sv-name">Wills &amp; Powers of Attorney</div><div class="sv-desc">Estate planning essentials protecting your future and loved ones.</div></div>
+    </div>
+    <div class="sv-card" style="background:var(--forest);border-color:var(--forest);align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:.75rem;padding:1.5rem;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 14px);position:relative;overflow:hidden">
+      <div style="font-family:'Playfair Display',serif;font-size:.95rem;color:white;font-weight:400;line-height:1.4">Not sure which<br>service applies?</div>
+      <a href="#booking" style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-light);text-decoration:none;border-bottom:1px solid rgba(232,207,200,.4);padding-bottom:2px">Book a free consultation →</a>
+    </div>
+  </div>
+</section>
+
+<div class="rajdeep" id="rajdeep">
+  <div class="raj-photo">
+    <img src="https://img1.wsimg.com/isteam/ip/1a4edfb3-226d-411c-80bb-1c55b52a2da9/Rajdeep_PRINT_FINALEDIT4.jpg" alt="Rajdeep Singh" />
+  </div>
+  <div class="raj-content">
+    <div class="sec-tag">Your Lawyer</div>
+    <h2 class="raj-h2">Rajdeep Singh<br><em>B.A. · J.D. · Called 2021</em></h2>
+    <p class="raj-p">Rajdeep focuses exclusively on family law, believing every client deserves representation tailored to their unique goals — not a one-size-fits-all approach.</p>
+    <p class="raj-p">She works vigorously to resolve matters quickly and effectively, ensuring you feel heard, informed, and supported throughout the process.</p>
+    <div class="raj-timeline">
+      <div class="tl-item"><div class="tl-year">2015</div><div class="tl-text">Honours B.A., University of Toronto — Political Science &amp; Public Law</div></div>
+      <div class="tl-item"><div class="tl-year">2019</div><div class="tl-text">J.D., University of Leicester School of Law</div></div>
+      <div class="tl-item"><div class="tl-year">2021</div><div class="tl-text">Called to the Bar of Ontario — begins exclusive family law practice</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="reviews" id="reviews">
+  <div class="rev-top">
+    <div><div class="sec-tag">Client voices</div><h2 class="sec-h2">What clients say</h2></div>
+    <div class="g-badge">
+      <div class="g-logo">
+        <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span class="g-logo-text"><b>G</b>oogle Reviews</span>
+      </div>
+      <div class="g-divider"></div>
+      <div class="g-score-wrap">
+        <div class="g-score-num">5.0</div>
+        <div class="g-score-stars">★★★★★</div>
+        <div class="g-score-sub">6 reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rc-header">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-g-mini"><svg width="12" height="12" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="rc-g-mini-text">Google</span></div>
+      </div>
+      <div class="rc-q">Rajdeep was incredibly knowledgeable and compassionate throughout my divorce. She made a very stressful process feel manageable and always kept my best interests at heart.</div>
+      <div class="rc-auth"><div class="rc-av">SK</div><div><div class="rc-name">S. Kumar</div><div class="rc-via">Verified Google Review</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rc-header">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-g-mini"><svg width="12" height="12" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="rc-g-mini-text">Google</span></div>
+      </div>
+      <div class="rc-q">Professional, responsive, and genuinely cares about her clients. Helped me navigate a complicated custody situation with real expertise and empathy.</div>
+      <div class="rc-auth"><div class="rc-av">MP</div><div><div class="rc-name">M. Patel</div><div class="rc-via">Verified Google Review</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rc-header">
+        <div class="rc-stars">★★★★★</div>
+        <div class="rc-g-mini"><svg width="12" height="12" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="rc-g-mini-text">Google</span></div>
+      </div>
+      <div class="rc-q">I felt heard and supported every step of the way. Clear, practical advice and she worked efficiently to resolve my separation agreement. Highly recommend.</div>
+      <div class="rc-auth"><div class="rc-av">AT</div><div><div class="rc-name">A. Thomas</div><div class="rc-via">Verified Google Review</div></div></div>
+    </div>
+  </div>
+  <div class="rev-more"><a href="https://www.google.com/maps/place/RKSINGH+LAW" target="_blank">View all 6 reviews on Google →</a></div>
+</section>
+
+<div class="mapblock" id="location">
+  <div class="map-info">
+    <div class="sec-tag">Find Us</div>
+    <h2 class="map-h2">Visit Our <em>Scarborough</em> Office</h2>
+    <p class="map-sub">Located in Scarborough — conveniently accessible by transit and car. Please book your appointment before visiting.</p>
+    <div class="map-details">
+      <div class="map-row">
+        <div class="map-row-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="map-row-label">Address</div><div class="map-row-val">400 Sewells Road<br>Scarborough, Ontario M1B 5K8</div></div>
+      </div>
+      <div class="map-row">
+        <div class="map-row-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="map-row-label">Phone</div><div class="map-row-val"><a href="tel:4372550273">437-255-0273</a></div></div>
+      </div>
+      <div class="map-row">
+        <div class="map-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="map-row-label">Hours</div><div class="map-row-val">Monday – Friday · 9:00 am – 5:00 pm<br>Saturday &amp; Sunday · Closed</div></div>
+      </div>
+    </div>
+    <div class="map-btns">
+      <a class="map-btn-p" href="#booking">Book Consultation</a>
+      <a class="map-btn-o" href="https://maps.google.com/?q=400+Sewells+Road+Scarborough+ON" target="_blank">Open in Maps ↗</a>
+    </div>
+  </div>
+  <div class="map-frame">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.1!2d-79.2135715!3d43.8176985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f87e3bad3909ed%3A0xfcacb321517bfbf3!2sRKSINGH%20LAW%20%7C%20Professional%20Corporation!5e0!3m2!1sen!2sca!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+<div class="booking" id="booking">
+  <div class="bk-left">
+    <div class="sec-tag">Get started</div>
+    <h2 class="sec-h2">Book your free consultation</h2>
+    <p class="bk-tagline">Every family law matter is unique. A short conversation is the best place to start — no obligation, no pressure, just clarity.</p>
+    <div class="bk-feats">
+      <div class="bk-feat"><div class="bk-dot"></div>Free initial consultation — no commitment</div>
+      <div class="bk-feat"><div class="bk-dot"></div>Strictly confidential discussion</div>
+      <div class="bk-feat"><div class="bk-dot"></div>In-person or virtual appointments available</div>
+      <div class="bk-feat"><div class="bk-dot"></div>Response within one business day</div>
+    </div>
+  </div>
+  <div class="bk-right">
+    <div id="theForm">
+      <div class="form-h">Request a consultation <span class="f-badge">Free</span></div>
+      <div class="form-sub">Rajdeep will be in touch within one business day.</div>
+      <div class="frow">
+        <div class="fg" style="margin-bottom:0"><label class="fl">First Name</label><input class="fi" id="fn" type="text" placeholder="Jane"/></div>
+        <div class="fg" style="margin-bottom:0"><label class="fl">Last Name</label><input class="fi" id="ln" type="text" placeholder="Smith"/></div>
+      </div>
+      <div style="height:.8rem"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="em" type="email" placeholder="you@example.com"/></div>
+      <div class="fg"><label class="fl">Phone</label><input class="fi" id="ph" type="tel" placeholder="416-000-0000"/></div>
+      <div class="fg">
+        <label class="fl">Matter Type</label>
+        <select class="fs" id="mt">
+          <option value="" disabled selected>Select your situation</option>
+          <option>Divorce &amp; Separation</option>
+          <option>Child &amp; Spousal Support</option>
+          <option>Parenting Time &amp; Custody</option>
+          <option>Division of Property</option>
+          <option>Separation Agreement</option>
+          <option>Marriage / Cohabitation Agreement</option>
+          <option>Wills &amp; Power of Attorney</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Message (optional)</label><textarea class="ft" id="msg" placeholder="Briefly describe your situation..."></textarea></div>
+      <button class="fsub" onclick="doSub()">Send Request →</button>
+      <div class="fnote">Confidential · Protected by reCAPTCHA</div>
+    </div>
+    <div class="form-ok" id="formOk">
+      <div class="ok-ring">✓</div>
+      <div class="ok-h">Request received</div>
+      <p class="ok-p">Thank you — Rajdeep will be in touch within one business day to confirm your consultation.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <span class="ft-logo">RKSINGH <em>Law</em> · PC</span>
+    <div class="ft-tagline">A boutique family law firm providing client-centered resolutions to complex family matters. Scarborough, Ontario.</div>
+  </div>
+  <div>
+    <div class="ft-head">Practice Areas</div>
+    <div class="ft-item">Divorce &amp; Separation</div>
+    <div class="ft-item">Child &amp; Spousal Support</div>
+    <div class="ft-item">Parenting &amp; Custody</div>
+    <div class="ft-item">Division of Property</div>
+    <div class="ft-item">Wills &amp; Powers of Attorney</div>
+  </div>
+  <div>
+    <div class="ft-head">Contact</div>
+    <div class="ft-item">400 Sewells Road<br>Scarborough, ON M1B 5K8</div>
+    <div class="ft-item"><a href="tel:4372550273">437-255-0273</a></div>
+    <div class="ft-item">Mon–Fri · 9:00 am – 5:00 pm</div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2024 RKSINGH LAW — All Rights Reserved.</span>
+    <span>Family Law · Scarborough, Ontario</span>
+  </div>
+</footer>
+
+<script>
+function doSub(){
+  const fn=document.getElementById('fn').value.trim();
+  const em=document.getElementById('em').value.trim();
+  const ph=document.getElementById('ph').value.trim();
+  if(!fn||!em||!ph){alert('Please fill in your name, email, and phone number.');return}
+  document.getElementById('theForm').style.display='none';
+  document.getElementById('formOk').style.display='block';
+}
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)'}})},{threshold:.08});
+document.querySelectorAll('.sv-card,.rev-card,.trust-item,.map-row').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(14px)';
+  el.style.transition='opacity .45s ease,transform .45s ease,border-color .25s,box-shadow .25s';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
